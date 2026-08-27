@@ -1,0 +1,223 @@
+:root {
+    --bg-dark: #121212;
+    --sidebar-bg: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --accent: #4CAF50;
+    --accent-hover: #45a049;
+    --danger: #f44336;
+    --danger-hover: #d32f2f;
+    --border-color: #333333;
+    --card-bg: #2d2d2d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden; /* Prevent page scrolling, app-like feel */
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo h2 {
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.logo p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.nav-menu {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-weight: 600;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #3d3d3d;
+}
+
+button.active {
+    background-color: var(--accent);
+    color: white;
+}
+
+button.alert-btn {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+button.alert-btn:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Fraud Alerts Panel */
+.fraud-alerts {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border-color);
+}
+
+.fraud-alerts h3 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+    color: var(--danger);
+}
+
+#fraud-list {
+    list-style: none;
+}
+
+.fraud-item {
+    background-color: var(--card-bg);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--danger);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.fraud-item:hover {
+    background-color: #3d3d3d;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-dark);
+}
+
+.status-indicator {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: gray;
+}
+
+.dot.online { background-color: var(--accent); }
+.dot.error { background-color: var(--danger); }
+
+/* Graph Container */
+#network-container {
+    flex-grow: 1;
+    position: relative;
+    background-color: #1a1a1a;
+    min-height: 400px;
+}
+
+#mynetwork {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    outline: none;
+}
+
+/* Overlays (Loading & Error) */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(18, 18, 18, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.overlay.hidden {
+    display: none !important;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top: 4px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#error-overlay {
+    background-color: rgba(30, 10, 10, 0.95);
+    color: var(--danger);
+}
+
+#error-overlay p {
+    color: var(--text-secondary);
+    margin-top: 8px;
+    max-width: 400px;
+    text-align: center;
+}

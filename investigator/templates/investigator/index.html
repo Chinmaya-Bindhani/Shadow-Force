@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowTrace | Fraud Ring Detector</title>
+    <!-- Load custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'investigator/style.css' %}">
+    <!-- Vis-Network for graph visualization -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>ShadowTrace</h2>
+                <p>AML Investigation Unit</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <button id="btn-full-network" class="active">Overview Network</button>
+                <button id="btn-detect-fraud" class="alert-btn">⚠️ Detect Fraud Rings</button>
+            </nav>
+            
+            <div id="fraud-alerts-container" class="fraud-alerts hidden">
+                <h3>Detected Cycles</h3>
+                <ul id="fraud-list"></ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Network Visualization</h1>
+                <div class="status-indicator" id="db-status">
+                    <span class="dot"></span> Checking DB Connection...
+                </div>
+            </header>
+            
+            <!-- Graph Container -->
+            <div id="network-container">
+                <div id="loading-overlay" class="overlay">
+                    <div class="spinner"></div>
+                    <p>Loading network data...</p>
+                </div>
+                <div id="error-overlay" class="overlay hidden">
+                    <h3>Database Error</h3>
+                    <p id="error-message">Unable to connect to CognoDB.</p>
+                </div>
+                <!-- Vis Network attaches here -->
+                <div id="mynetwork"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load Vanilla JS -->
+    <script src="{% static 'investigator/app.js' %}"></script>
+</body>
+</html>
